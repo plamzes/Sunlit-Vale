@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sunlit Vale">
+<meta name="theme-color" content="#8ec9f0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<title>Sunlit Vale</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <!-- Core -->
+  <script src="js/core/namespace.js"></script>
+  <script src="js/core/input.js"></script>
+  <script src="js/core/assets.js"></script>
+  <script src="js/core/audio.js"></script>
+  <script src="js/core/camera.js"></script>
+
+  <!-- World -->
+  <script src="js/world/tiles.js"></script>
+  <script src="js/world/levels.js"></script>
+  <script src="js/world/collision.js"></script>
+
+  <!-- Entities -->
+  <script src="js/entities/particles.js"></script>
+  <script src="js/entities/player.js"></script>
+  <script src="js/entities/enemies.js"></script>
+  <script src="js/entities/items.js"></script>
+
+  <!-- Touch controls (mobile only) -->
+  <script src="js/core/touch.js"></script>
+
+  <!-- UI + boot -->
+  <script src="js/ui/hud.js"></script>
+  <script src="js/ui/scenes.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Service worker for offline play -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
